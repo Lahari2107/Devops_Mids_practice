@@ -1,0 +1,273 @@
+# Experiment: Automate the Execution of a Containerized Application Using Kubernetes
+
+## 1. Aim
+
+To automate the deployment and execution of a containerized application using Kubernetes by creating a Deployment, managing Pods, and scaling the application.
+
+## 2. Description
+
+Kubernetes is an open-source container orchestration platform used to automate the deployment, scaling, management, and monitoring of containerized applications.
+
+Docker is used to build and package applications into container images, whereas Kubernetes manages and executes these containers inside a cluster.
+
+In this experiment, an Nginx container image is deployed using Kubernetes. A Deployment YAML file is created to specify the application configuration and the required number of replicas. Kubernetes automatically creates and manages the Pods based on the configuration.
+
+The application is accessed using port forwarding, and its scalability is demonstrated by increasing the number of replicas.
+
+## 3. Theory
+
+### What is Kubernetes?
+
+Kubernetes (also called K8s) is an open-source container orchestration platform. It automates the deployment, scaling, networking, and management of containerized applications.
+
+### Important Kubernetes Components
+
+1. **Cluster:** A group of machines used to run containerized applications.
+2. **Node:** A machine that runs application workloads managed by Kubernetes.
+3. **Pod:** The smallest deployable unit in Kubernetes. It contains one or more containers.
+4. **Deployment:** Manages Pods and maintains the desired number of replicas.
+5. **Replica:** An additional instance of an application Pod.
+6. **Service:** Provides a stable network endpoint to access Pods.
+7. **Namespace:** Provides logical separation of Kubernetes resources.
+8. **kubectl:** A command-line tool used to communicate with and manage a Kubernetes cluster.
+
+### What is Container Orchestration?
+
+Container orchestration is the process of automatically managing containerized applications, including deployment, scaling, networking, and recovery from failures.
+
+### Role of Docker and Kubernetes
+
+- Docker is used to build and package applications into container images.
+- Kubernetes uses container images to create and manage containers inside Pods.
+- Kubernetes Deployments maintain the desired number of application instances.
+- Kubernetes helps automate application execution and scaling.
+
+### What is a YAML File?
+
+YAML stands for YAML Ain't Markup Language. It is a human-readable data serialization format used to define Kubernetes resources and their configurations.
+
+### What is a Deployment?
+
+A Deployment is a Kubernetes resource that manages application Pods. It ensures that the desired number of replicas are running and replaces failed Pods when necessary.
+
+## 4. Software Requirements
+
+- Operating System: Windows
+- Docker Desktop
+- Kubernetes enabled in Docker Desktop
+- kubectl command-line tool
+- Web browser
+- PowerShell
+
+## 5. Procedure
+
+### Step 1: Start Docker Desktop
+
+1. Open Docker Desktop.
+2. Ensure Docker Engine is running.
+3. Enable Kubernetes from the Kubernetes section if it is not already enabled.
+4. Wait until the Kubernetes cluster is ready.
+
+### Step 2: Verify Kubernetes Cluster
+
+Open PowerShell and execute:
+
+```powershell
+kubectl get nodes
+```
+
+The node should display the status as `Ready`.
+
+### Step 3: Create a Project Directory
+
+Execute the following commands in PowerShell:
+
+```powershell
+cd "C:\Users\lahar\OneDrive\Desktop\DevOps"
+
+mkdir kubernetes-auto
+
+cd kubernetes-auto
+```
+
+### Step 4: Create the Deployment YAML File
+
+Execute:
+
+```powershell
+notepad deployment.yaml
+```
+
+Paste the following code into the file.
+
+## 6. Program (deployment.yaml)
+
+```yaml
+# Specifies the Kubernetes API version
+apiVersion: apps/v1
+
+# Defines the resource type as Deployment
+kind: Deployment
+
+# Contains basic information about the Deployment
+metadata:
+  name: nginx-deployment
+
+# Specifies the desired state of the application
+spec:
+
+  # Maintains two replicas of the application
+  replicas: 2
+
+  # Identifies the Pods managed by this Deployment
+  selector:
+    matchLabels:
+      app: nginx
+
+  # Defines the Pod configuration
+  template:
+    metadata:
+      labels:
+        app: nginx
+
+    spec:
+      containers:
+
+      # Defines the container configuration
+      - name: nginx-container
+
+        # Uses the Nginx Docker image
+        image: nginx:latest
+
+        # Specifies the container port
+        ports:
+        - containerPort: 80
+```
+
+Save the file as `deployment.yaml`.
+
+### 7. Execution Commands
+
+Execute the following commands in PowerShell from inside the `kubernetes-auto` directory.
+
+**Step 1: Deploy the application**
+
+```powershell
+kubectl apply -f deployment.yaml
+```
+
+This command creates the Deployment using the YAML configuration file.
+
+Expected output:
+
+```text
+deployment.apps/nginx-deployment created
+```
+
+**Step 2: Check the Deployment**
+
+```powershell
+kubectl get deployments
+```
+
+This command displays the Deployment status.
+
+Expected output:
+
+```text
+NAME               READY   UP-TO-DATE   AVAILABLE
+nginx-deployment   2/2     2            2
+```
+
+**Step 3: Check the Pods**
+
+```powershell
+kubectl get pods
+```
+
+This command displays the Pods created by the Deployment.
+
+Expected output: Two Pods with status `Running`.
+
+**Step 4: View detailed Deployment information**
+
+```powershell
+kubectl describe deployment nginx-deployment
+```
+
+This command displays detailed information about the Deployment, including its replicas, labels, and events.
+
+**Step 5: Access the application using port forwarding**
+
+```powershell
+kubectl port-forward deployment/nginx-deployment 8080:80
+```
+
+This command forwards requests from local port 8080 to port 80 of the Deployment's Pods.
+
+Keep this PowerShell window running.
+
+Open a web browser and visit:
+
+http://localhost:8080
+
+The Nginx welcome page should appear.
+
+**Step 6: Scale the application**
+
+```powershell
+kubectl scale deployment nginx-deployment --replicas=3
+```
+
+This command increases the number of application replicas from two to three.
+
+**Step 7: Verify scaling**
+
+```powershell
+kubectl get pods
+```
+
+Three Pods should now be running.
+
+**Step 8: Delete the Deployment**
+
+First, stop port forwarding by pressing `Ctrl + C` in its PowerShell window.
+
+Then execute:
+
+```powershell
+kubectl delete -f deployment.yaml
+```
+
+This command deletes the Deployment and its managed Pods.
+
+## 8. Important Kubernetes Commands
+
+| Command | Purpose |
+|---|---|
+| `kubectl version` | Displays Kubernetes version information |
+| `kubectl cluster-info` | Displays cluster information |
+| `kubectl get nodes` | Lists cluster nodes |
+| `kubectl get pods` | Lists Pods |
+| `kubectl get deployments` | Lists Deployments |
+| `kubectl get services` | Lists Services |
+| `kubectl get all` | Displays common resources |
+| `kubectl apply -f deployment.yaml` | Creates or updates resources |
+| `kubectl describe deployment nginx-deployment` | Displays Deployment details |
+| `kubectl scale deployment nginx-deployment --replicas=3` | Scales the application |
+| `kubectl logs pod-name` | Displays Pod logs |
+| `kubectl delete -f deployment.yaml` | Deletes resources defined in the file |
+
+## 9. Advantages
+
+1. Automates application deployment and execution.
+2. Maintains the desired number of application replicas.
+3. Replaces failed Pods automatically.
+4. Supports easy application scaling.
+5. Reduces manual container management.
+6. Improves application availability and reliability.
+7. Simplifies application management through YAML configuration files.
+
+## 10. Result
+
+Thus, the execution of a containerized application was automated successfully using Kubernetes. A Deployment was created using a YAML configuration file, Pods were deployed and monitored, the application was accessed through port forwarding, and the application was scaled by increasing the number of replicas.
