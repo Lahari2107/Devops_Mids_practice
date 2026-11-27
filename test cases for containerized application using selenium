@@ -1,0 +1,298 @@
+# Experiment: Develop Test Cases for a Containerized Application Using Selenium
+
+## 1. Aim
+
+To develop and execute test cases for a containerized web application using Selenium WebDriver and JavaScript.
+
+## 2. Description
+
+In this experiment, a simple web application is created and deployed inside a Docker container. Selenium WebDriver is used to automate browser interactions and verify whether the application works as expected.
+
+Different test cases are developed to check the availability of the application, page title, heading, and hyperlink.
+
+## 3. Theory
+
+**Docker:** Docker is a platform used to build, package, and run applications inside containers. A container provides an isolated environment with the application and its required dependencies.
+
+**Selenium:** Selenium is an open-source automation testing tool used to automate web browsers and test web applications.
+
+**Selenium WebDriver:** WebDriver allows programs to control browsers such as Chrome and perform actions like opening websites, locating elements, clicking buttons, and checking page content.
+
+**Test Case:** A test case is a set of conditions and steps used to verify whether an application behaves as expected.
+
+**Containerized Application Testing:** In this approach, the application runs inside a Docker container, while Selenium controls the browser from the host machine to test the application.
+
+## 4. Software Requirements
+
+- Docker Desktop
+- Node.js and npm
+- NetBeans IDE or any code editor
+- Google Chrome browser
+- Selenium WebDriver
+
+## 5. Test Cases
+
+| Test Case ID | Test Case | Expected Result |
+|---|---|---|
+| TC01 | Check whether the application is accessible | Application should open successfully |
+| TC02 | Verify the page title | Title should be `Containerized Application` |
+| TC03 | Verify the main heading | Heading should be displayed correctly |
+| TC04 | Verify the hyperlink | Link should be present and contain the correct URL |
+
+## 6. Procedure
+
+### Step 1: Create the project folder
+
+Create a folder named:
+
+`selenium-container-testing`
+
+Inside it, create the following files:
+
+```text
+selenium-container-testing/
+│
+├── index.html
+├── Dockerfile
+├── package.json
+└── test.js
+```
+
+### Step 2: Create the web application
+
+Create a file named `index.html`.
+
+**Code:**
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Containerized Application</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Docker Application</h1>
+
+    <p>This application is running inside a Docker container.</p>
+
+    <a href="https://www.docker.com/" id="dockerLink">
+        Visit Docker Website
+    </a>
+
+</body>
+</html>
+```
+
+### Step 3: Create the Dockerfile
+
+Create a file named `Dockerfile` without any file extension.
+
+**Code:**
+
+```dockerfile
+# Use the Nginx web server image
+FROM nginx:latest
+
+# Copy the HTML file into the Nginx web directory
+COPY index.html /usr/share/nginx/html/index.html
+
+# Expose port 80
+EXPOSE 80
+```
+
+### Step 4: Build the Docker image
+
+Open the terminal in the project folder and execute:
+
+```bash
+docker build -t selenium-test-app .
+```
+
+This command builds a Docker image named `selenium-test-app`.
+
+### Step 5: Run the Docker container
+
+Execute:
+
+```bash
+docker run -d -p 8080:80 --name selenium-container selenium-test-app
+```
+
+The application runs inside the container and is accessible through:
+
+```text
+http://localhost:8080
+```
+
+Open this URL in Chrome to verify that the application is running.
+
+### Step 6: Install Selenium WebDriver
+
+Open the terminal in the project folder and execute:
+
+```bash
+npm init -y
+```
+
+Install Selenium:
+
+```bash
+npm install selenium-webdriver
+```
+
+### Step 7: Develop Selenium test cases
+
+Create a file named `test.js`.
+
+**Complete JavaScript Code:**
+
+```javascript
+// Import Selenium WebDriver
+const { Builder, By } = require('selenium-webdriver');
+
+// Import assertion module
+const assert = require('assert');
+
+// Main testing function
+async function testContainerizedApplication() {
+
+    // Launch Chrome browser
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    try {
+
+        // TC01: Check application accessibility
+        await driver.get('http://localhost:8080');
+
+        let currentUrl = await driver.getCurrentUrl();
+
+        assert.strictEqual(
+            currentUrl,
+            'http://localhost:8080/'
+        );
+
+        console.log('TC01 Passed: Application is accessible');
+
+
+        // TC02: Verify page title
+        let title = await driver.getTitle();
+
+        assert.strictEqual(
+            title,
+            'Containerized Application'
+        );
+
+        console.log('TC02 Passed: Page title is correct');
+
+
+        // TC03: Verify main heading
+        let heading = await driver.findElement(
+            By.tagName('h1')
+        ).getText();
+
+        assert.strictEqual(
+            heading,
+            'Welcome to Docker Application'
+        );
+
+        console.log('TC03 Passed: Main heading is correct');
+
+
+        // TC04: Verify hyperlink
+        let link = await driver.findElement(
+            By.id('dockerLink')
+        );
+
+        let linkText = await link.getText();
+
+        let linkUrl = await link.getAttribute('href');
+
+        assert.strictEqual(
+            linkText,
+            'Visit Docker Website'
+        );
+
+        assert.strictEqual(
+            linkUrl,
+            'https://www.docker.com/'
+        );
+
+        console.log('TC04 Passed: Hyperlink is correct');
+
+
+        console.log('\\nAll Test Cases Passed Successfully!');
+
+    } catch (error) {
+
+        console.log('Test Failed:', error.message);
+
+    } finally {
+
+        // Close the browser
+        await driver.quit();
+    }
+}
+
+// Execute the testing function
+testContainerizedApplication();
+```
+
+## 7. Execution
+
+Make sure the Docker container is running:
+
+```bash
+docker ps
+```
+
+Execute the Selenium test script:
+
+```bash
+node test.js
+```
+
+Selenium opens Chrome, accesses the containerized application, and executes all four test cases.
+
+## 8. Expected Output
+
+```text
+TC01 Passed: Application is accessible
+TC02 Passed: Page title is correct
+TC03 Passed: Main heading is correct
+TC04 Passed: Hyperlink is correct
+
+All Test Cases Passed Successfully!
+```
+
+## 9. Explanation of Important Functions
+
+| Function | Purpose |
+|---|---|
+| `Builder()` | Creates a Selenium WebDriver instance |
+| `forBrowser('chrome')` | Selects Google Chrome |
+| `build()` | Starts the browser session |
+| `driver.get()` | Opens the application URL |
+| `getTitle()` | Retrieves the webpage title |
+| `findElement()` | Locates an HTML element |
+| `By.tagName()` | Locates an element using its HTML tag |
+| `By.id()` | Locates an element using its ID |
+| `getText()` | Retrieves the visible text |
+| `getAttribute()` | Retrieves an HTML attribute |
+| `assert.strictEqual()` | Compares actual and expected values |
+| `driver.quit()` | Closes the browser session |
+
+## 10. Advantages
+
+1. Automates web application testing.
+2. Reduces manual testing effort.
+3. Helps identify errors in the application.
+4. Supports repeated execution of test cases.
+5. Allows testing of applications deployed inside Docker containers.
+
+## 11. Result
+
+Thus, a web application was successfully deployed inside a Docker container, and test cases were developed and executed using Selenium WebDriver with JavaScript. The application accessibility, page title, heading, and hyperlink were verified successfully.
