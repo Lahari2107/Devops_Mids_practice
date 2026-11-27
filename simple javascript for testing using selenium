@@ -1,28 +1,28 @@
-# Experiment 27: Write a Simple JavaScript Program to Perform Testing Using Selenium
+# Experiment 27: Write a Simple JavaScript Program to Perform Testing Using Selenium in NetBeans IDE
 
 ## 1. Aim
 
-To write and execute a simple JavaScript program using Selenium WebDriver to automate browser testing and verify the title of a webpage.
+To write and execute a simple JavaScript program using Selenium WebDriver in NetBeans IDE to automate browser testing and verify the title of a webpage.
 
 ## 2. Description
 
-Selenium is an open-source automation testing tool used to automate web browsers. It allows testers to simulate user actions such as opening websites, clicking buttons, entering text, and verifying webpage content.
+Selenium is an open-source automation testing tool used to automate web browsers and test web applications.
 
-Selenium WebDriver provides an interface to interact with browsers programmatically.
+Selenium WebDriver provides an interface to interact with browsers programmatically. It allows testers to perform actions such as opening websites, clicking buttons, entering text, and verifying webpage content.
 
 JavaScript can be used with Selenium WebDriver through the `selenium-webdriver` package in Node.js.
 
-In this experiment, a JavaScript program is created to open Google Chrome, navigate to a webpage, retrieve its title, and verify whether the expected title matches the actual title.
+In this experiment, NetBeans IDE is used to create and manage a JavaScript project. A JavaScript program is written to open Google Chrome, navigate to a webpage, retrieve its title, and verify whether the actual title matches the expected title.
 
 ## 3. Theory
 
 ### Selenium
 
-Selenium is an open-source automation testing tool used for testing web applications across different browsers and platforms.
+Selenium is an open-source automation testing tool used to automate web browsers and test web applications.
 
 ### Selenium WebDriver
 
-Selenium WebDriver is a component of Selenium that directly controls web browsers and performs automated actions such as opening websites, clicking buttons, and entering text.
+Selenium WebDriver is a component of Selenium that directly controls web browsers and performs automated actions.
 
 ### JavaScript
 
@@ -31,6 +31,10 @@ JavaScript is a programming language used to write the automation script and con
 ### Node.js
 
 Node.js is a JavaScript runtime environment that allows JavaScript programs to execute outside a web browser.
+
+### NetBeans IDE
+
+NetBeans is an Integrated Development Environment (IDE) used to develop applications using programming languages such as Java, JavaScript, and HTML.
 
 ### Assertion
 
@@ -47,18 +51,23 @@ An assertion is a statement used to verify whether the actual output matches the
 ## 4. Software Requirements
 
 - Operating System: Windows
+- NetBeans IDE
 - Node.js
 - npm (Node Package Manager)
 - Google Chrome browser
 - Selenium WebDriver package
-- Visual Studio Code or Notepad
 - Internet connection
 
 ## 5. Procedure
 
-### Step 1: Check Node.js Installation
+### Step 1: Install and Configure the Requirements
 
-Open PowerShell and execute:
+1. Install NetBeans IDE.
+2. Install Node.js.
+3. Install Google Chrome.
+4. Open PowerShell and verify Node.js installation.
+
+Execute:
 
 ```powershell
 node -v
@@ -67,19 +76,21 @@ npm -v
 
 These commands display the installed Node.js and npm versions.
 
-### Step 2: Create a Project Directory
+### Step 2: Create a JavaScript Project in NetBeans
 
-Execute the following commands in PowerShell:
+1. Open NetBeans IDE.
+2. Select File → New Project.
+3. Look for a Node.js or JavaScript project category.
+4. If Node.js project support is available, select it.
+5. Enter the project name as `SeleniumTesting`.
+6. Select the project location.
+7. Click Finish.
 
-```powershell
-cd "C:\Users\lahar\OneDrive\Desktop\DevOps"
+Note: NetBeans versions differ in their Node.js project support. If the Node.js project category is unavailable, create a project folder using File → Open Project or open the project folder through the IDE, depending on your NetBeans version.
 
-mkdir selenium-js
+### Step 3: Install Selenium WebDriver
 
-cd selenium-js
-```
-
-### Step 3: Initialize the Node.js Project
+Open the NetBeans terminal or PowerShell in the project directory.
 
 Execute:
 
@@ -87,27 +98,26 @@ Execute:
 npm init -y
 ```
 
-This command creates a `package.json` file containing project information and dependencies.
+This creates a `package.json` file containing project information.
 
-### Step 4: Install Selenium WebDriver
-
-Execute:
+Install Selenium WebDriver:
 
 ```powershell
 npm install selenium-webdriver
 ```
 
-This command installs the Selenium WebDriver package required for browser automation.
+This installs the Selenium WebDriver package required for browser automation.
 
-### Step 5: Create the JavaScript File
+### Step 4: Create the JavaScript File
 
-Execute:
+In the NetBeans Projects window:
 
-```powershell
-notepad test.js
-```
+1. Right-click the project.
+2. Select New → JavaScript File, if available.
+3. Name the file `test.js`.
+4. Click Finish.
 
-Paste the following program into the file and save it as `test.js`.
+If the JavaScript File option is unavailable, create a new file named `test.js` inside the project folder and open it in NetBeans.
 
 ## 6. Program (test.js)
 
@@ -177,9 +187,21 @@ testWebsite();
 
 ## 8. Execution
 
-Open PowerShell inside the `selenium-js` project directory.
+### Step 1: Open the NetBeans Terminal
 
-Execute:
+Make sure the terminal is inside the `SeleniumTesting` project directory.
+
+### Step 2: Install Dependencies
+
+If not already installed, execute:
+
+```powershell
+npm install selenium-webdriver
+```
+
+### Step 3: Execute the Program
+
+Run the following command:
 
 ```powershell
 node test.js
@@ -194,18 +216,9 @@ Actual Title: Example Domain
 Test Passed Successfully!
 ```
 
-The Google Chrome browser will close automatically after the test is completed.
+Google Chrome will close automatically after the test is completed.
 
-## 9. Advantages of Selenium
-
-1. Automates repetitive browser testing tasks.
-2. Supports multiple browsers such as Chrome, Firefox, and Edge.
-3. Supports programming languages such as Java, Python, and JavaScript.
-4. Reduces manual testing effort.
-5. Helps identify errors in web applications.
-6. Supports automated testing in software development.
-
-## 10. Important Selenium Commands and Methods
+## 9. Important Selenium Commands and Methods
 
 | Command / Method | Description |
 |---|---|
@@ -219,6 +232,15 @@ The Google Chrome browser will close automatically after the test is completed.
 | `driver.quit()` | Closes the browser session. |
 | `assert.strictEqual()` | Checks whether two values are strictly equal. |
 
+## 10. Advantages of Selenium
+
+1. Automates repetitive browser testing tasks.
+2. Supports multiple browsers such as Chrome, Firefox, and Edge.
+3. Supports programming languages such as Java, Python, and JavaScript.
+4. Reduces manual testing effort.
+5. Helps identify errors in web applications.
+6. Supports automated testing in software development.
+
 ## 11. Viva Questions and Answers
 
 **1. What is Selenium?**
@@ -229,46 +251,46 @@ Selenium is an open-source automation testing tool used to automate web browsers
 
 Selenium WebDriver is a component of Selenium that directly controls web browsers and performs automated testing actions.
 
-**3. What is Node.js?**
+**3. What is NetBeans IDE?**
+
+NetBeans is an Integrated Development Environment used to develop and manage software applications.
+
+**4. What is Node.js?**
 
 Node.js is a JavaScript runtime environment used to execute JavaScript programs outside the browser.
 
-**4. What is npm?**
+**5. What is npm?**
 
 npm stands for Node Package Manager. It is used to install and manage JavaScript packages and dependencies.
 
-**5. What is the purpose of `selenium-webdriver`?**
+**6. What is the purpose of selenium-webdriver?**
 
 It is a Node.js package that allows JavaScript programs to control browsers using Selenium WebDriver.
 
-**6. What is the purpose of `assert`?**
+**7. What is the purpose of assert?**
 
 The assert module checks whether the actual output matches the expected output during testing.
 
-**7. What is the purpose of `driver.get()`?**
+**8. What is the purpose of driver.get()?**
 
 It opens the specified URL in the browser.
 
-**8. What is the purpose of `driver.getTitle()`?**
+**9. What is the purpose of driver.getTitle()?**
 
 It retrieves the title of the currently opened webpage.
 
-**9. What is the purpose of `driver.quit()`?**
+**10. What is the purpose of driver.quit()?**
 
 It closes the browser and terminates the WebDriver session.
-
-**10. What is the difference between Selenium and Selenium WebDriver?**
-
-Selenium is the overall browser automation framework, whereas Selenium WebDriver is the component that directly controls the browser to perform automated testing.
 
 **11. What is an assertion in testing?**
 
 An assertion is used to verify whether the actual result matches the expected result.
 
-**12. What is the difference between `async` and `await`?**
+**12. What is the difference between async and await?**
 
 `async` defines an asynchronous function, while `await` waits for a Promise to complete before proceeding to the next statement.
 
 ## 12. Result
 
-Thus, a JavaScript program was successfully implemented using Selenium WebDriver to automate browser testing. The program opened a webpage, retrieved its title, compared it with the expected title, and displayed the test result.
+Thus, a JavaScript program was successfully implemented and executed using Selenium WebDriver in NetBeans IDE to automate browser testing. The program opened a webpage, retrieved its title, compared it with the expected title, and displayed the test result.
