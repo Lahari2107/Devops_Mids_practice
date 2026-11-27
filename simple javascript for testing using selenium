@@ -1,0 +1,274 @@
+# Experiment 27: Write a Simple JavaScript Program to Perform Testing Using Selenium
+
+## 1. Aim
+
+To write and execute a simple JavaScript program using Selenium WebDriver to automate browser testing and verify the title of a webpage.
+
+## 2. Description
+
+Selenium is an open-source automation testing tool used to automate web browsers. It allows testers to simulate user actions such as opening websites, clicking buttons, entering text, and verifying webpage content.
+
+Selenium WebDriver provides an interface to interact with browsers programmatically.
+
+JavaScript can be used with Selenium WebDriver through the `selenium-webdriver` package in Node.js.
+
+In this experiment, a JavaScript program is created to open Google Chrome, navigate to a webpage, retrieve its title, and verify whether the expected title matches the actual title.
+
+## 3. Theory
+
+### Selenium
+
+Selenium is an open-source automation testing tool used for testing web applications across different browsers and platforms.
+
+### Selenium WebDriver
+
+Selenium WebDriver is a component of Selenium that directly controls web browsers and performs automated actions such as opening websites, clicking buttons, and entering text.
+
+### JavaScript
+
+JavaScript is a programming language used to write the automation script and control browser operations.
+
+### Node.js
+
+Node.js is a JavaScript runtime environment that allows JavaScript programs to execute outside a web browser.
+
+### Assertion
+
+An assertion is a statement used to verify whether the actual output matches the expected output. It helps determine whether a test case has passed or failed.
+
+### Working of Selenium
+
+1. The JavaScript program sends commands to Selenium WebDriver.
+2. WebDriver communicates with the selected browser.
+3. The browser performs the requested actions.
+4. The program retrieves the result from the browser.
+5. Assertions verify whether the expected result matches the actual result.
+
+## 4. Software Requirements
+
+- Operating System: Windows
+- Node.js
+- npm (Node Package Manager)
+- Google Chrome browser
+- Selenium WebDriver package
+- Visual Studio Code or Notepad
+- Internet connection
+
+## 5. Procedure
+
+### Step 1: Check Node.js Installation
+
+Open PowerShell and execute:
+
+```powershell
+node -v
+npm -v
+```
+
+These commands display the installed Node.js and npm versions.
+
+### Step 2: Create a Project Directory
+
+Execute the following commands in PowerShell:
+
+```powershell
+cd "C:\Users\lahar\OneDrive\Desktop\DevOps"
+
+mkdir selenium-js
+
+cd selenium-js
+```
+
+### Step 3: Initialize the Node.js Project
+
+Execute:
+
+```powershell
+npm init -y
+```
+
+This command creates a `package.json` file containing project information and dependencies.
+
+### Step 4: Install Selenium WebDriver
+
+Execute:
+
+```powershell
+npm install selenium-webdriver
+```
+
+This command installs the Selenium WebDriver package required for browser automation.
+
+### Step 5: Create the JavaScript File
+
+Execute:
+
+```powershell
+notepad test.js
+```
+
+Paste the following program into the file and save it as `test.js`.
+
+## 6. Program (test.js)
+
+```javascript
+// Import Selenium WebDriver
+const { Builder } = require('selenium-webdriver');
+
+// Import assert module for testing
+const assert = require('assert');
+
+// Define an asynchronous testing function
+async function testWebsite() {
+
+    // Create a Chrome browser instance
+    let driver = await new Builder()
+        .forBrowser('chrome')
+        .build();
+
+    try {
+
+        // Open the website
+        await driver.get('https://example.com');
+
+        // Get the webpage title
+        let actualTitle = await driver.getTitle();
+
+        // Define the expected webpage title
+        let expectedTitle = 'Example Domain';
+
+        // Display the actual title
+        console.log('Actual Title:', actualTitle);
+
+        // Compare actual and expected titles
+        assert.strictEqual(actualTitle, expectedTitle);
+
+        // Display success message
+        console.log('Test Passed Successfully!');
+
+    } catch (error) {
+
+        // Display error if the test fails
+        console.log('Test Failed:', error.message);
+
+    } finally {
+
+        // Close the browser
+        await driver.quit();
+    }
+}
+
+// Execute the testing function
+testWebsite();
+```
+
+## 7. Explanation of the Program
+
+1. `require('selenium-webdriver')` – Imports the Selenium WebDriver library.
+2. `require('assert')` – Imports the assertion module used for testing.
+3. `new Builder()` – Creates a browser driver builder.
+4. `forBrowser('chrome')` – Selects Google Chrome as the browser.
+5. `build()` – Creates the WebDriver instance.
+6. `driver.get()` – Opens the specified webpage.
+7. `driver.getTitle()` – Retrieves the title of the webpage.
+8. `assert.strictEqual()` – Compares the actual title with the expected title.
+9. `driver.quit()` – Closes the browser and terminates the WebDriver session.
+10. `async/await` – Handles asynchronous browser operations.
+
+## 8. Execution
+
+Open PowerShell inside the `selenium-js` project directory.
+
+Execute:
+
+```powershell
+node test.js
+```
+
+The browser will open automatically, visit the website, retrieve its title, and perform the verification.
+
+### Expected Output
+
+```text
+Actual Title: Example Domain
+Test Passed Successfully!
+```
+
+The Google Chrome browser will close automatically after the test is completed.
+
+## 9. Advantages of Selenium
+
+1. Automates repetitive browser testing tasks.
+2. Supports multiple browsers such as Chrome, Firefox, and Edge.
+3. Supports programming languages such as Java, Python, and JavaScript.
+4. Reduces manual testing effort.
+5. Helps identify errors in web applications.
+6. Supports automated testing in software development.
+
+## 10. Important Selenium Commands and Methods
+
+| Command / Method | Description |
+|---|---|
+| `new Builder()` | Creates a WebDriver builder. |
+| `forBrowser('chrome')` | Selects Chrome browser. |
+| `build()` | Creates the WebDriver instance. |
+| `driver.get(url)` | Opens a webpage. |
+| `driver.getTitle()` | Retrieves the webpage title. |
+| `driver.getCurrentUrl()` | Retrieves the current webpage URL. |
+| `driver.findElement()` | Locates a webpage element. |
+| `driver.quit()` | Closes the browser session. |
+| `assert.strictEqual()` | Checks whether two values are strictly equal. |
+
+## 11. Viva Questions and Answers
+
+**1. What is Selenium?**
+
+Selenium is an open-source automation testing tool used to automate web browsers and test web applications.
+
+**2. What is Selenium WebDriver?**
+
+Selenium WebDriver is a component of Selenium that directly controls web browsers and performs automated testing actions.
+
+**3. What is Node.js?**
+
+Node.js is a JavaScript runtime environment used to execute JavaScript programs outside the browser.
+
+**4. What is npm?**
+
+npm stands for Node Package Manager. It is used to install and manage JavaScript packages and dependencies.
+
+**5. What is the purpose of `selenium-webdriver`?**
+
+It is a Node.js package that allows JavaScript programs to control browsers using Selenium WebDriver.
+
+**6. What is the purpose of `assert`?**
+
+The assert module checks whether the actual output matches the expected output during testing.
+
+**7. What is the purpose of `driver.get()`?**
+
+It opens the specified URL in the browser.
+
+**8. What is the purpose of `driver.getTitle()`?**
+
+It retrieves the title of the currently opened webpage.
+
+**9. What is the purpose of `driver.quit()`?**
+
+It closes the browser and terminates the WebDriver session.
+
+**10. What is the difference between Selenium and Selenium WebDriver?**
+
+Selenium is the overall browser automation framework, whereas Selenium WebDriver is the component that directly controls the browser to perform automated testing.
+
+**11. What is an assertion in testing?**
+
+An assertion is used to verify whether the actual result matches the expected result.
+
+**12. What is the difference between `async` and `await`?**
+
+`async` defines an asynchronous function, while `await` waits for a Promise to complete before proceeding to the next statement.
+
+## 12. Result
+
+Thus, a JavaScript program was successfully implemented using Selenium WebDriver to automate browser testing. The program opened a webpage, retrieved its title, compared it with the expected title, and displayed the test result.
